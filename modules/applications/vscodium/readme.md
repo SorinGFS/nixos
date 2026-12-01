@@ -1,15 +1,8 @@
 # VSCodium
 
-The module installs the editor and seeds `~/.config/VSCodium/User/settings.json` from [index.json](index.json) only when missing. The destination is fixed independently of `XDG_CONFIG_HOME`; existing writable settings and subsequent GUI edits remain user-owned. The seed selects Bash, right-click paste, and copy on selection for the integrated terminal, and Kitty for the external terminal. For an existing profile, open **Preferences: Open User Settings (JSON)** from the command palette and add these entries alongside existing settings:
+The module installs VSCodium and copies [settings.json](settings.json) and [keybindings.json](keybindings.json) verbatim to `~/.config/VSCodium/User/` at user-manager startup and system activation. This replaces local edits, regardless of `XDG_CONFIG_HOME`.
 
-```json
-"terminal.integrated.defaultProfile.linux": "bash",
-"terminal.integrated.rightClickBehavior": "paste",
-"terminal.integrated.copyOnSelection": true,
-"terminal.external.linuxExec": "kitty"
-```
-
-Workspace or profile settings can override user settings; a new integrated terminal loads saved preferences. See [editor settings](https://code.visualstudio.com/docs/configure/settings).
+The settings select Bash, right-click paste, and copy on selection for the integrated terminal, and Kitty for the external terminal. Workspace settings can still override user settings, and other profiles have their own settings. A new integrated terminal loads saved preferences. See [editor settings](https://code.visualstudio.com/docs/configure/settings).
 
 ## Desktop launch environment
 

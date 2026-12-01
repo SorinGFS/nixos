@@ -1,8 +1,8 @@
-# Seed VSCodium preferences and import the extension baseline manager.
+# Manage VSCodium user settings, keybindings, and extension provisioning.
 { pkgs, ... }:
 let
-    values = builtins.fromJSON (builtins.readFile ./index.json);
-    defaultsFile = pkgs.writeText "vscodium-default-settings.json" (builtins.toJSON values + "\n");
+    # Pass both source files verbatim as credentials.
+    credentials = [ "vscodium-settings:${./settings.json}" "vscodium-keybindings:${./keybindings.json}" ];
 in
 {
     imports = [ ./extensions ];
@@ -29,10 +29,13 @@ in
         });
     }) ];
 
-    # Credentials avoid tmpfiles' PATH_MAX limit on inline argument expansion.
-    systemd.user.services.systemd-tmpfiles-setup.serviceConfig.LoadCredential = "vscodium-default-settings:${defaultsFile}";
-    systemd.user.services.nixos-activation.serviceConfig.LoadCredential = "vscodium-default-settings:${defaultsFile}";
+    # Supply the same managed files when either user unit runs tmpfiles.
+    systemd.user.services.systemd-tmpfiles-setup.serviceConfig.LoadCredential = credentials;
+    systemd.user.services.nixos-activation.serviceConfig.LoadCredential = credentials;
 
-    # The ':' mode prefix preserves permissions when the file already exists.
-    systemd.user.tmpfiles.rules = [ "f^ %h/.config/VSCodium/User/settings.json :0644 - - - vscodium-default-settings" ];
+    # Replace both files while preserving existing permissions.
+    systemd.user.tmpfiles.rules = [
+        "f+^ %h/.config/VSCodium/User/settings.json :0644 - - - vscodium-settings"
+        "f+^ %h/.config/VSCodium/User/keybindings.json :0644 - - - vscodium-keybindings"
+    ];
 }
