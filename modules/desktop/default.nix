@@ -3,6 +3,7 @@
 {
     imports = [
         ./gnome
+        ../fonts
         ../nix
         ../services/networkmanager.nix
         ../services/pipewire.nix

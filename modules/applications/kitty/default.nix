@@ -1,10 +1,7 @@
 # Install Kitty and supply shared terminal preferences.
 { pkgs, ... }:
 {
-    imports = [
-        ../../fonts/meslo.nix
-        ./terminal-exec.nix
-    ];
+    imports = [ ./terminal-exec.nix ];
     environment.systemPackages = [ pkgs.kitty ];
     environment.etc."xdg/kitty/kitty.conf".text = builtins.concatStringsSep "\n" [
         "font_family MesloLGM Nerd Font Mono"

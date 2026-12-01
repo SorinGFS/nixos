@@ -1,6 +1,6 @@
 # GNOME desktop
 
-The module enables GNOME and GDM, disables the optional core app suite and selected services, and imports its Shell and wallpaper children, [Meslo](../../fonts/readme.md) and dconf. See [NixOS GNOME](https://nixos.org/manual/nixos/stable/#sec-gnome-enable).
+The module enables GNOME and GDM, disables the optional core app suite and selected services, and imports its Shell and wallpaper children and dconf. See [NixOS GNOME](https://nixos.org/manual/nixos/stable/#sec-gnome-enable).
 
 [default.nix](default.nix) supplies unlocked user defaults as schema attributes. It explicitly types unsigned idle and privacy ages and keyboard source tuples and options. User keyboard settings are distinct from the host's X keyboard layout. Existing user values override defaults; GUI changes must be captured separately in source if desired. Privacy values are preferences; recent-file and usage data remain user-owned.
 

@@ -8,7 +8,6 @@ in
     imports = [
         ./shell
         ./wallpaper
-        ../../fonts/meslo.nix
         ../../services/dconf
     ];
 

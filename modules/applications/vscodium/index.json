@@ -1,7 +1,7 @@
 {
     "workbench.sideBar.location": "right",
     "editor.fontLigatures": true,
-    "editor.fontFamily": "SFMono-Regular, Menlo, Monaco, Consolas, 'Fira Code Retina', 'Fira Code', \"Liberation Mono\", \"Courier New\", monospace",
+    "editor.fontFamily": "'Cascadia Code', 'Jetbrains Mono', 'Source Code Pro', SFMono-Regular, Menlo, Monaco, Consolas, 'Fira Code Retina', 'Fira Code', \"Liberation Mono\", \"Courier New\", monospace",
     "git.enableSmartCommit": true,
     "prettier.jsxSingleQuote": true,
     "prettier.singleQuote": true,
