@@ -1,6 +1,5 @@
 # Export reusable desktop compositions and independently selectable policies.
-desktopInputs:
-{
+desktopInputs: {
     nixosModules = {
         desktop = {
             imports = [ ./desktop ];

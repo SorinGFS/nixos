@@ -1,7 +1,9 @@
 # Provision the writable default-profile extension store through VSCodium's CLI.
 { pkgs, ... }:
 let
-    baseline = pkgs.writeText "vscodium-extension-baseline.json" (builtins.toJSON (builtins.fromJSON (builtins.readFile ./index.json)));
+    baseline = pkgs.writeText "vscodium-extension-baseline.json" (
+        builtins.toJSON (builtins.fromJSON (builtins.readFile ./index.json))
+    );
     semver = "${pkgs.vscodium}/lib/vscode/resources/app/node_modules/semver";
     python = pkgs.vscode-extensions.ms-python.python;
     # Generate a checked VSIX from the Nixpkgs source; refresh it through Nixpkgs updates.
@@ -40,7 +42,10 @@ in
     # The activation hook starts this outside default.target's startup critical path.
     systemd.user.services.vscodium-extensions = {
         description = "Provision and update VSCodium extensions";
-        after = [ "nixos-activation.service" "systemd-tmpfiles-setup.service" ];
+        after = [
+            "nixos-activation.service"
+            "systemd-tmpfiles-setup.service"
+        ];
         unitConfig.ConditionUser = "!@system";
         serviceConfig = {
             Type = "oneshot";
