@@ -1,4 +1,4 @@
-# Restore favorites, enabled extensions and the explicitly ordered app grid.
+# Configure GNOME Shell packaging, favorites, extensions, and the ordered app grid.
 { lib, ... }:
 let
     g = lib.gvariant;
@@ -32,6 +32,16 @@ let
 in
 {
     imports = [ ./dash-to-panel ];
+
+    # Include additional screencast plugins in the GNOME Shell service wrapper.
+    nixpkgs.overlays = [
+        (final: prev: {
+            gnome-shell = prev.gnome-shell.overrideAttrs (old: {
+                buildInputs = (old.buildInputs or [ ]) ++ [ final.gst_all_1.gst-plugins-bad ];
+            });
+        })
+    ];
+
     programs.dconf.profiles.user.databases = [
         {
             settings = {
